@@ -3,7 +3,7 @@
   "title": "Verify code trước khi commit",
   "owner": "LoiNQ",
   "assignee": "LoiNQ-Liftsoft",
-  "status": "active",
+  "status": "done",
   "allow": ["src/modules/auth/**", "tests/verify/**"],
   "deny": ["src/modules/payment/**"],
   "shared_requires_approval": ["src/utils/**", "package.json", ".github/**"],
@@ -30,6 +30,14 @@
       "approved_by": "",
       "change": "thêm tsconfig.json vào extra",
       "reason": "Repo chưa có tsconfig.json nên tsc --noEmit không type-check được"
+    },
+    {
+      "version": 3,
+      "at": "2026-12-07",
+      "by": "LoiNQ-Liftsoft",
+      "approved_by": "TrungHT",
+      "change": "đóng task (status: done)",
+      "reason": "Việc verify code đã merge vào main, chuyển sang task mới"
     }
   ]
 }

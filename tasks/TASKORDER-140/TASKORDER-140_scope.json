@@ -3,7 +3,7 @@
   "title": "Thêm chức năng hủy đơn hàng",
   "owner": "LoiNQ-Liftsoft",
   "assignee": "LoiNQ-Liftsoft",
-  "status": "active",
+  "status": "done",
   "allow": ["src/modules/order/**", "tests/order/**"],
   "deny": ["src/modules/payment/**"],
   "shared_requires_approval": ["src/utils/**", "package.json", ".github/**"],
@@ -16,6 +16,14 @@
       "approved_by": "TrungHT",
       "change": "khởi tạo",
       "reason": ""
+    },
+    {
+      "version": 2,
+      "at": "2026-12-07",
+      "by": "LoiNQ-Liftsoft",
+      "approved_by": "TrungHT",
+      "change": "đóng task (status: done)",
+      "reason": "Dừng task hủy đơn hàng khi chưa làm, chuyển sang task mới"
     }
   ]
 }

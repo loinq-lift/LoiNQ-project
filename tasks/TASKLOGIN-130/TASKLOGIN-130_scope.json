@@ -3,7 +3,7 @@
   "title": "Thêm nút login",
   "owner": "LoiNQ-Liftsoft",
   "assignee": "LoiNQ-Liftsoft",
-  "status": "active",
+  "status": "done",
   "allow": ["src/modules/auth/**", "tests/auth/**"],
   "deny": ["src/modules/payment/**"],
   "shared_requires_approval": ["src/utils/**", "package.json", ".github/**"],
@@ -31,6 +31,14 @@
       "approved_by": "TrungHT",
       "change": "thêm src/modules/ruff-test/bad_code.py vào extra",
       "reason": "Sửa 3 lỗi ruff (S602, F841 x2) để check pre-commit trên CI pass"
+    },
+    {
+      "version": 3,
+      "at": "2026-12-07",
+      "by": "LoiNQ-Liftsoft",
+      "approved_by": "TrungHT",
+      "change": "đóng task (status: done)",
+      "reason": "Nút login đã merge vào main, chuyển sang task mới"
     }
   ]
 }
