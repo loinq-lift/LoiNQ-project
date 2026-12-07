@@ -6,6 +6,11 @@ repos:
       - id: end-of-file-fixer
       - id: check-json
       - id: check-yaml
+      - id: check-toml            # + kiểm tra pyproject.toml
+      - id: check-ast             # + file .py phải parse được
+      - id: debug-statements      # + chặn breakpoint()/pdb sót lại
+      - id: check-case-conflict   # + tránh lỗi tên file trên macOS/Windows
+      - id: mixed-line-ending
       - id: check-merge-conflict
       - id: check-added-large-files
         args: [--maxkb=1024]
@@ -21,3 +26,8 @@ repos:
       - id: ruff-check
         args: [--fix]
       - id: ruff-format
+
+  - repo: https://github.com/zizmorcore/zizmor-pre-commit
+    rev: v1.33.1  # chạy `pre-commit autoupdate` để lấy bản mới nhất
+    hooks:
+      - id: zizmor
