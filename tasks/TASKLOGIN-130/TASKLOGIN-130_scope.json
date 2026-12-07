@@ -7,7 +7,14 @@
   "allow": ["src/modules/auth/**", "tests/auth/**"],
   "deny": ["src/modules/payment/**"],
   "shared_requires_approval": ["src/utils/**", "package.json", ".github/**"],
-  "extra": [],
+  "extra": [
+    {
+      "path": "src/modules/ruff-test/bad_code.py",
+      "reason": "Sửa 3 lỗi ruff (S602, F841 x2) để check pre-commit trên CI pass",
+      "approved_by": "TrungHT",
+      "at": "2026-12-07"
+    }
+  ],
   "history": [
     {
       "version": 1,
@@ -16,6 +23,14 @@
       "approved_by": "TrungHT",
       "change": "khởi tạo",
       "reason": ""
+    },
+    {
+      "version": 2,
+      "at": "2026-12-07",
+      "by": "LoiNQ-Liftsoft",
+      "approved_by": "TrungHT",
+      "change": "thêm src/modules/ruff-test/bad_code.py vào extra",
+      "reason": "Sửa 3 lỗi ruff (S602, F841 x2) để check pre-commit trên CI pass"
     }
   ]
 }
