@@ -43,9 +43,3 @@ ignore = [
 
 [lint.isort]
 known-first-party = ["ten_package_cua_ban"]     # package nội bộ
-
-[tool.ruff.lint]
-extend-select = ["S", "B", "UP"]   # S = bảo mật (Bandit), B = bugbear, UP = pyupgrade
-
-[tool.ruff.lint.per-file-ignores]
-"tests/**" = ["S101"]              # cho phép dùng assert trong test
