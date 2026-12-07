@@ -1,0 +1,53 @@
+{
+  "taskIdPattern": "[A-Z][A-Z0-9]+-\\d+",
+  "branches": [
+    {
+      "match": "main",
+      "mode": "strict"
+    },
+    {
+      "match": "staging",
+      "mode": "strict"
+    },
+    {
+      "match": "develop",
+      "mode": "enforce"
+    },
+    {
+      "match": "feature/*",
+      "mode": "enforce"
+    },
+    {
+      "match": "scope-admin/*",
+      "mode": "enforce"
+    },
+    {
+      "match": "*",
+      "mode": "warn"
+    }
+  ],
+  "alwaysAllowed": [
+    "tasks/{task}/**"
+  ],
+  "protected": [
+    ".claude/**",
+    "scripts/scope/**",
+    "scripts/verify/**",
+    ".githooks/**",
+    "scope.config.json",
+    ".github/workflows/**",
+    ".github/CODEOWNERS",
+    "CLAUDE.md",
+    "AGENTS.md"
+  ],
+  "approvalRequiredForAI": [
+    ".active-task",
+    "**/*_scope.json"
+  ],
+  "adminBranches": [
+    "scope-admin/*"
+  ],
+  "adminOnly": [
+    "**/*_scope.json"
+  ]
+}
