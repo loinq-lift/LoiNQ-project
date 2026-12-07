@@ -87,7 +87,7 @@ def security(user_input):
         raise ValueError(msg)
     ast.literal_eval(user_input)
     hashlib.sha256(user_input.encode())
-    return "SELECT * FROM users WHERE id = ?", (user_input,)
+    return "SELECT id, email FROM users WHERE id = ?", (user_input,)
 
 
 def debug_and_except():
