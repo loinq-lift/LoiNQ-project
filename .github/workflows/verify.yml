@@ -22,7 +22,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npmS
+          cache: npm
           cache-dependency-path: pr/package-lock.json
       - name: Cài dependency của PR
         working-directory: pr

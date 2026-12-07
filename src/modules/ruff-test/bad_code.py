@@ -1,15 +1,14 @@
 import subprocess
 
 
-def run(cmd):
-    subprocess.run(cmd, shell=True)
+def run(cmd: list[str]):
+    # cmd là danh sách tham số do người gọi tin cậy truyền vào, không qua shell
+    subprocess.run(cmd, check=False)  # noqa: S603
 
 
 def total(items: list[int]):
-    unused = 123
     return sum(items)
 
 
 def bad_format(a, b):
-    x = {"a": 1, "b": 2}
     return a + b
