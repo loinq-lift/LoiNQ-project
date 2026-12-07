@@ -18,7 +18,7 @@ function sandbox(branch = 'feature/TASKVERIFY-120-verify-code') {
   const put = (f, s) => { fs.mkdirSync(path.dirname(path.join(d, f)), { recursive: true }); fs.writeFileSync(path.join(d, f), s); g('add', '-A'); };
   return { d, g, put };
 }
-const run = (d, ...a) => spawnSync('node', [path.join(d, 'scripts/verify/verify.js'), ...a], { cwd: d, env: { ...process.env, CLAUDE_PROJECT_DIR: d }, encoding: 'utf8' });
+const run = (d, ...a) => spawnSync('node', [path.join(d, 'scripts/verify/verify.js'), ...a], { cwd: d, env: { ...process.env, CLAUDE_PROJECT_DIR: d, GITHUB_HEAD_REF: '', GITHUB_BASE_REF: '' }, encoding: 'utf8' });
 const all = (r) => r.stdout + r.stderr;
 const A = 'src/modules/auth/login.ts';
 
