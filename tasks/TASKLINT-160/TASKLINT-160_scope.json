@@ -1,0 +1,21 @@
+{
+  "task_id": "TASKLINT-160",
+  "title": "Sửa cú pháp ruff.toml để ruff chạy lại",
+  "owner": "LoiNQ-Liftsoft",
+  "assignee": "LoiNQ-Liftsoft",
+  "status": "active",
+  "allow": ["ruff.toml"],
+  "deny": ["src/modules/payment/**"],
+  "shared_requires_approval": ["src/utils/**", "package.json", ".github/**"],
+  "extra": [],
+  "history": [
+    {
+      "version": 1,
+      "at": "2026-12-07",
+      "by": "LoiNQ-Liftsoft",
+      "approved_by": "TrungHT",
+      "change": "khởi tạo",
+      "reason": ""
+    }
+  ]
+}
