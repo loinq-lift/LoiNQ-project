@@ -1,0 +1,25 @@
+{
+  "name": "scope-demo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Dự án mẫu: giới hạn phạm vi sửa code theo từng task (người + AI)",
+  "scripts": {
+    "prepare": "git config core.hooksPath .githooks",
+    "test:scope": "node --test scripts/scope/scope.test.js",
+    "scope:check": "node scripts/scope/check-scope.js --staged --warn-only",
+    "test": "npm run test:scope && npm run test:verify",
+    "test:verify": "node --test scripts/verify/verify.test.js",
+    "verify": "node scripts/verify/verify.js",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "prettier": "^3.10.1",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0"
+  }
+}

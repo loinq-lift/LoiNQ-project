@@ -1,0 +1,6 @@
+#!/bin/sh
+rc=0
+node scripts/scope/check-scope.js --staged || rc=1
+node scripts/verify/verify.js || rc=1
+pre-commit run --hook-stage pre-commit || rc=1
+exit $rc

@@ -1,0 +1,71 @@
+name: scope-check
+
+# pull_request_target: workflow này luôn là bản của NHÁNH ĐÍCH, người làm không sửa luật trong PR được.
+# Đặt job "scope" làm Required status check trong branch protection (nếu gói GitHub cho phép).
+# TUYỆT ĐỐI không chạy code hay cài package từ thư mục pr/ (workflow này có quyền cao hơn pull_request).
+# Nên đặt .github/workflows/ và scripts/scope/ vào CODEOWNERS của admin, vì ai sửa được hai chỗ này là gỡ được luật.
+on:
+  pull_request_target:
+    branches: [main, staging, develop, 'feature/**']
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+# PR có commit mới thì hủy lần chạy cũ
+concurrency:
+  group: scope-check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  scope:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Bản đáng tin: script + config + scope của NHÁNH ĐÍCH
+      - name: Checkout trusted (base)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: trusted
+          persist-credentials: false
+
+      # Code của PR: chỉ để lấy git diff, không chạy gì từ thư mục này
+      - name: Checkout PR (chỉ để diff)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: pr
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Điểm tách nhánh giữa PR và nhánh đích: diff chỉ gồm thay đổi của chính PR,
+      # không lẫn commit mới của nhánh đích (tránh báo vi phạm oan)
+      - name: Tính merge-base
+        id: mb
+        working-directory: pr
+        env:
+          TARGET: ${{ github.event.pull_request.base.ref }}
+        run: echo "sha=$(git merge-base "origin/$TARGET" HEAD)" >> "$GITHUB_OUTPUT"
+
+      # Mọi giá trị do người dùng đặt (tên nhánh, tên tác giả) đi qua biến môi trường để tránh script injection.
+      # Quyền admin được xác định bằng ACTOR (tác giả PR) so với danh sách admin trong trusted/scope.config.json,
+      # KHÔNG dựa vào tên nhánh (tên nhánh ai cũng tự đặt được).
+      - name: Check scope
+        working-directory: pr
+        env:
+          BRANCH: ${{ github.event.pull_request.head.ref }}
+          TARGET: ${{ github.event.pull_request.base.ref }}
+          ACTOR: ${{ github.event.pull_request.user.login }}
+          BASE_SHA: ${{ steps.mb.outputs.sha }}
+        run: >
+          node ../trusted/scripts/scope/check-scope.js
+          --trusted-root ../trusted
+          --base "$BASE_SHA"
+          --branch "$BRANCH"
+          --target-branch "$TARGET"
+          --actor "$ACTOR"

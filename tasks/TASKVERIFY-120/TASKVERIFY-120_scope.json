@@ -1,0 +1,14 @@
+{
+  "task_id": "TASKVERIFY-120",
+  "title": "Verify code trước khi commit",
+  "owner": "LoiNQ",
+  "assignee": "LoiNQ-Liftsoft",
+  "status": "active",
+  "allow": ["src/modules/auth/**", "tests/verify/**"],
+  "deny": ["src/modules/payment/**"],
+  "shared_requires_approval": ["src/utils/**", "package.json", ".github/**"],
+  "extra": [],
+  "history": [
+    { "version": 1, "at": "2026-12-02", "by": "LoiNQ", "approved_by": "TrungHT", "change": "khởi tạo", "reason": "" }
+  ]
+}
