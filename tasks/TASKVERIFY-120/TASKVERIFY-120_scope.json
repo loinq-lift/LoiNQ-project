@@ -7,8 +7,29 @@
   "allow": ["src/modules/auth/**", "tests/verify/**"],
   "deny": ["src/modules/payment/**"],
   "shared_requires_approval": ["src/utils/**", "package.json", ".github/**"],
-  "extra": [],
+  "extra": [
+    {
+      "path": "tsconfig.json",
+      "reason": "Thêm cấu hình TypeScript để chạy type-check (tsc --noEmit) khi verify",
+      "at": "2026-12-07"
+    }
+  ],
   "history": [
-    { "version": 1, "at": "2026-12-02", "by": "LoiNQ", "approved_by": "TrungHT", "change": "khởi tạo", "reason": "" }
+    {
+      "version": 1,
+      "at": "2026-12-02",
+      "by": "LoiNQ",
+      "approved_by": "TrungHT",
+      "change": "khởi tạo",
+      "reason": ""
+    },
+    {
+      "version": 2,
+      "at": "2026-12-07",
+      "by": "LoiNQ-Liftsoft",
+      "approved_by": "",
+      "change": "thêm tsconfig.json vào extra",
+      "reason": "Repo chưa có tsconfig.json nên tsc --noEmit không type-check được"
+    }
   ]
 }
