@@ -1,0 +1,52 @@
+{
+  "task_id": "TASKCI-170",
+  "title": "Sửa lỗi bảo mật workflow theo zizmor",
+  "owner": "LoiNQ-Liftsoft",
+  "assignee": "LoiNQ-Liftsoft",
+  "status": "active",
+  "allow": [],
+  "deny": ["src/modules/payment/**"],
+  "shared_requires_approval": ["src/utils/**", "package.json", ".github/**"],
+  "extra": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "reason": "Ghim action và image theo mã hash, thêm persist-credentials: false để hết lỗi zizmor",
+      "approved_by": "TrungHT",
+      "at": "2026-12-07"
+    },
+    {
+      "path": ".github/workflows/codeql.yml",
+      "reason": "Ghim action theo mã hash, thêm persist-credentials: false để hết lỗi zizmor",
+      "approved_by": "TrungHT",
+      "at": "2026-12-07"
+    },
+    {
+      "path": ".github/workflows/pre-commit.yml",
+      "reason": "Ghim action theo mã hash, thêm persist-credentials: false để hết lỗi zizmor",
+      "approved_by": "TrungHT",
+      "at": "2026-12-07"
+    },
+    {
+      "path": ".github/workflows/scope-check.yml",
+      "reason": "Ghim action theo mã hash, ghi chú lý do giữ pull_request_target để hết lỗi zizmor",
+      "approved_by": "TrungHT",
+      "at": "2026-12-07"
+    },
+    {
+      "path": ".github/workflows/verify.yml",
+      "reason": "Ghim action theo mã hash, thêm persist-credentials: false để hết lỗi zizmor",
+      "approved_by": "TrungHT",
+      "at": "2026-12-07"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "at": "2026-12-07",
+      "by": "LoiNQ-Liftsoft",
+      "approved_by": "TrungHT",
+      "change": "khởi tạo",
+      "reason": ""
+    }
+  ]
+}
