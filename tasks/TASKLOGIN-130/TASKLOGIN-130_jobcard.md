@@ -34,6 +34,7 @@ Thêm nút login.
 
 ## Lịch sử thay đổi phạm vi
 
-| Version | Ngày       | Người yêu cầu  | Người duyệt | Thay đổi | Lý do |
-| ------- | ---------- | -------------- | ----------- | -------- | ----- |
-| 1       | 2026-12-07 | LoiNQ-Liftsoft | TrungHT     | khởi tạo |       |
+| Version | Ngày       | Người yêu cầu  | Người duyệt | Thay đổi                                           | Lý do                                                           |
+| ------- | ---------- | -------------- | ----------- | -------------------------------------------------- | --------------------------------------------------------------- |
+| 1       | 2026-12-07 | LoiNQ-Liftsoft | TrungHT     | khởi tạo                                           |                                                                 |
+| 2       | 2026-12-07 | LoiNQ-Liftsoft | TrungHT     | thêm `src/modules/ruff-test/bad_code.py` vào extra | Sửa 3 lỗi ruff (S602, F841 x2) để check pre-commit trên CI pass |
